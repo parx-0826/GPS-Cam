@@ -555,14 +555,15 @@
                 } else {
                     fallbackToIP();
                 }
-            }, 6000);
+            }, 15000);
 
             gpsWatchId = navigator.geolocation.watchPosition(
                 (pos) => {
                     if (!bestPos || pos.coords.accuracy < bestPos.coords.accuracy) {
-                        bestPos = pos;
-                    }
-                    if (pos.coords.accuracy <= 15) {
+         bestPos = pos;
+     }
+     gpsBtn.querySelector('span').textContent = `Locking... ±${Math.round(bestPos.coords.accuracy)}m`;
+     if (pos.coords.accuracy <= 8) {
                         clearTimeout(refineTimer);
                         finalizeLocation(pos);
                     }
@@ -575,7 +576,7 @@
                         fallbackToIP();
                     }
                 },
-                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
             );
         }
 
